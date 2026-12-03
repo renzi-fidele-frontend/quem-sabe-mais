@@ -11,11 +11,11 @@ import CancelarModal from "./CancelarModal";
 import InputUploadImagem from "./InputUploadImagem";
 import { criarPergunta } from "../_lib/criarPergunta";
 import editarPergunta from "../_lib/editarPergunta";
+import { dbConnect } from "@/lib/db/dbConnect";
 
 // TODO: Tornar o modal de pergunta em editável
 const ModalPergunta = async ({ perguntaId }: { perguntaId?: string }) => {
-   console.log(`Aqui é`);
-   console.log(perguntaId);
+   await dbConnect();
    const alternativas = ["A", "B", "C", "D"];
    const dificuldades: DificuldadePergunta[] = ["fácil", "média", "difícil"];
 

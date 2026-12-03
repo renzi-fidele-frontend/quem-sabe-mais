@@ -42,7 +42,7 @@ export default async function PerguntasPage({ searchParams }: Props) {
             <div>
                <div className="py-5 px-6 flex items-center">
                   <span className="font-sora text-lg font-semibold me-6 text-white">Banco de perguntas</span>{" "}
-                  <span className="px-3 py-1 text-xs bg-azul-leve rounded-[5px] font-medium">1.248</span>
+                  <span className="px-3 py-1 text-xs bg-azul-leve rounded-[5px] font-medium">{perguntas.totalPerguntas}</span>
                </div>
                <hr className="border-cor-borda" />
                {/* Filtragem */}
