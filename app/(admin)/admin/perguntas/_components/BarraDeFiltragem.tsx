@@ -1,27 +1,48 @@
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ICategoria } from "@/models/Categoria";
 
-const BarraDeFiltragem = () => {
+type Props = {
+   categorias: ICategoria[];
+};
+
+const BarraDeFiltragem = ({ categorias }: Props) => {
    return (
-      <section className="px-6 pt-3 pb-6">
-         <div className="flex gap-3 flex-nowrap *:space-y-1 [&_input]:bg-azul-escuro2 [&_input]:border-cor-borda **:placeholder:text-texto-1 **:placeholder:text-xs [&_p]:text-xs">
-            <div>
-               <p>Pesquisa</p>
-               <Input className="min-w-100" placeholder="Pesquisar pelo enunciado da pergunta..." />
-            </div>
-            <div>
-               <p>Categoria</p>
+      <form className="px-6 pt-3 pb-5">
+         <div className="flex gap-3 *:flex *:flex-col *:gap-1.5 [&_input]:bg-azul-escuro2 [&_input]:border-cor-borda **:placeholder:text-texto-1 **:placeholder:text-xs [&_label]:text-xs">
+            {/* Pesquisa */}
+            <fieldset>
+               <label>Pesquisa</label>
+               <Input className="min-w-100 h-10" placeholder="Pesquisar pelo enunciado da pergunta..." />
+            </fieldset>
+            {/* Categoria */}
+            <fieldset>
+               <label>Categoria</label>
+               <Select name="categoria">
+                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda">
+                     <SelectValue className="text-texto-1 capitalize w-40" placeholder="Todas as categorias" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda w-50">
+                     <SelectGroup>
+                        {categorias.map((item) => (
+                           <SelectItem className="capitalize" key={item._id.toString()} value={item._id.toString()}>
+                              {item.nome}
+                           </SelectItem>
+                        ))}
+                     </SelectGroup>
+                  </SelectContent>
+               </Select>
+            </fieldset>
+            <fieldset>
+               <label>Dificuldade</label>
                <Input />
-            </div>
-            <div>
-               <p>Dificuldade</p>
+            </fieldset>
+            <fieldset>
+               <label>Estado</label>
                <Input />
-            </div>
-            <div>
-               <p>Estado</p>
-               <Input />
-            </div>
+            </fieldset>
          </div>
-      </section>
+      </form>
    );
 };
 

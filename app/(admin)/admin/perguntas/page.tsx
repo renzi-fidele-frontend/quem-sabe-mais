@@ -6,6 +6,7 @@ import LinhaPergunta from "./_components/LinhaPergunta";
 import Paginacao from "@/components/shared/Paginacao";
 import Link from "next/link";
 import BarraDeFiltragem from "./_components/BarraDeFiltragem";
+import { obterCategorias } from "./_lib/obterCategorias";
 
 type Props = {
    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -13,7 +14,7 @@ type Props = {
 export default async function PerguntasPage({ searchParams }: Props) {
    const page = (await searchParams).page || 1;
 
-   const perguntas = await obterPerguntas(Number(page), 11);
+   const [perguntas, categorias] = await Promise.all([await obterPerguntas(Number(page), 11), obterCategorias()]);
 
    return (
       <div>
@@ -47,7 +48,7 @@ export default async function PerguntasPage({ searchParams }: Props) {
                </div>
                <hr className="border-cor-borda" />
                {/* Filtragem */}
-               <BarraDeFiltragem />
+               <BarraDeFiltragem categorias={categorias} />
                {/* Listagem */}
                <Table className="**:text-texto-1 **:border-cor-borda">
                   <TableHeader className="**:border-none bg-azul-escuro2">
