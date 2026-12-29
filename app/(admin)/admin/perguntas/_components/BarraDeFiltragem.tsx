@@ -1,12 +1,15 @@
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ICategoria } from "@/models/Categoria";
+import { DificuldadePergunta } from "@/models/Pergunta";
 
 type Props = {
    categorias: ICategoria[];
 };
 
 const BarraDeFiltragem = ({ categorias }: Props) => {
+   const dificuldades: DificuldadePergunta[] = ["fácil", "média", "difícil"];
+
    return (
       <form className="px-6 pt-3 pb-5">
          <div className="flex gap-3 *:flex *:flex-col *:gap-1.5 [&_input]:bg-azul-escuro2 [&_input]:border-cor-borda **:placeholder:text-texto-1 **:placeholder:text-xs [&_label]:text-xs">
@@ -33,10 +36,25 @@ const BarraDeFiltragem = ({ categorias }: Props) => {
                   </SelectContent>
                </Select>
             </fieldset>
+            {/* Dificuldade */}
             <fieldset>
                <label>Dificuldade</label>
-               <Input />
+               <Select name="dificuldade">
+                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda">
+                     <SelectValue className="text-texto-1 capitalize w-30" placeholder="Todas" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda">
+                     <SelectGroup>
+                        {dificuldades.map((item) => (
+                           <SelectItem className="capitalize" key={item} value={item}>
+                              {item}
+                           </SelectItem>
+                        ))}
+                     </SelectGroup>
+                  </SelectContent>
+               </Select>
             </fieldset>
+            {/* Estado */}
             <fieldset>
                <label>Estado</label>
                <Input />
