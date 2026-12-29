@@ -5,6 +5,7 @@ import { obterPerguntas } from "./_lib/obterPerguntas";
 import LinhaPergunta from "./_components/LinhaPergunta";
 import Paginacao from "@/components/shared/Paginacao";
 import Link from "next/link";
+import BarraDeFiltragem from "./_components/BarraDeFiltragem";
 
 type Props = {
    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -46,6 +47,7 @@ export default async function PerguntasPage({ searchParams }: Props) {
                </div>
                <hr className="border-cor-borda" />
                {/* Filtragem */}
+               <BarraDeFiltragem />
                {/* Listagem */}
                <Table className="**:text-texto-1 **:border-cor-borda">
                   <TableHeader className="**:border-none bg-azul-escuro2">
