@@ -51,7 +51,7 @@ const ModalPergunta = async ({ perguntaId }: { perguntaId?: string }) => {
                         Enunciado
                      </label>
                      <Textarea
-                        className="border-cor-borda border rounded-[7px] placeholder:text-texto-1 mt-2.5"
+                        className="border-cor-borda border rounded-[7px] placeholder:text-texto-1 mt-2.5 bg-azul-escuro2"
                         placeholder="Escreva aqui o enunciado da pergunta..."
                         id="enunciado"
                         name="enunciado"
@@ -72,24 +72,28 @@ const ModalPergunta = async ({ perguntaId }: { perguntaId?: string }) => {
                      <p className="mb-4.5 mt-2 text-xs">Selecione uma única resposta correta.</p>
                      <div className="space-y-2 *:border-cor-borda *:placeholder:text-texto-1 *:placeholder:text-xs">
                         <Input
+                        className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[0].texto : ""}
                            required
                            name="alternativa_a"
                            placeholder="Alternativa A"
                         />
                         <Input
+                        className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[1].texto : ""}
                            required
                            name="alternativa_b"
                            placeholder="Alternativa B"
                         />
                         <Input
+                        className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[2].texto : ""}
                            required
                            name="alternativa_c"
                            placeholder="Alternativa C"
                         />
                         <Input
+                        className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[3].texto : ""}
                            required
                            name="alternativa_d"
