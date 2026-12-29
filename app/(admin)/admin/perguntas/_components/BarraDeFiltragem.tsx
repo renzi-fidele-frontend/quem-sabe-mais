@@ -9,6 +9,12 @@ type Props = {
 
 const BarraDeFiltragem = ({ categorias }: Props) => {
    const dificuldades: DificuldadePergunta[] = ["fácil", "média", "difícil"];
+   const estados = [
+      { label: "Ativo", value: true },
+      { label: "Inativo", value: false },
+   ];
+
+   const _categorias = categorias.map((item, key) => ({ label: item.nome, value: item._id.toString() }));
 
    return (
       <form className="px-6 pt-3 pb-5">
@@ -21,7 +27,7 @@ const BarraDeFiltragem = ({ categorias }: Props) => {
             {/* Categoria */}
             <fieldset>
                <label>Categoria</label>
-               <Select name="categoria">
+               <Select name="categoria" items={_categorias}>
                   <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda">
                      <SelectValue className="text-texto-1 capitalize w-40" placeholder="Todas as categorias" />
                   </SelectTrigger>
@@ -57,7 +63,20 @@ const BarraDeFiltragem = ({ categorias }: Props) => {
             {/* Estado */}
             <fieldset>
                <label>Estado</label>
-               <Input />
+               <Select name="estado" items={estados}>
+                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda">
+                     <SelectValue className="text-texto-1 capitalize w-30" placeholder="Todas" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda">
+                     <SelectGroup>
+                        {estados.map((item) => (
+                           <SelectItem className="capitalize" key={item.label} value={item.value}>
+                              {item.label}
+                           </SelectItem>
+                        ))}
+                     </SelectGroup>
+                  </SelectContent>
+               </Select>
             </fieldset>
          </div>
       </form>

@@ -25,6 +25,8 @@ const ModalPergunta = async ({ perguntaId }: { perguntaId?: string }) => {
       throw new Error("A pergunta a se editar não existe!");
    }
 
+   const _categorias = categorias.map((item, key) => ({ label: item.nome, value: item._id.toString() }));
+
    return (
       <div className="py-7 border border-cor-borda rounded-[16px] bg-azul-escuro max-w-3xl max-h-[90dvh] mx-auto w-full overflow-y-auto scrollbar-thin scrollbar-thumb-tema">
          {/* Heading */}
@@ -72,28 +74,28 @@ const ModalPergunta = async ({ perguntaId }: { perguntaId?: string }) => {
                      <p className="mb-4.5 mt-2 text-xs">Selecione uma única resposta correta.</p>
                      <div className="space-y-2 *:border-cor-borda *:placeholder:text-texto-1 *:placeholder:text-xs">
                         <Input
-                        className="bg-azul-escuro2"
+                           className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[0].texto : ""}
                            required
                            name="alternativa_a"
                            placeholder="Alternativa A"
                         />
                         <Input
-                        className="bg-azul-escuro2"
+                           className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[1].texto : ""}
                            required
                            name="alternativa_b"
                            placeholder="Alternativa B"
                         />
                         <Input
-                        className="bg-azul-escuro2"
+                           className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[2].texto : ""}
                            required
                            name="alternativa_c"
                            placeholder="Alternativa C"
                         />
                         <Input
-                        className="bg-azul-escuro2"
+                           className="bg-azul-escuro2"
                            defaultValue={pergunta ? pergunta.alternativas[3].texto : ""}
                            required
                            name="alternativa_d"
@@ -122,7 +124,7 @@ const ModalPergunta = async ({ perguntaId }: { perguntaId?: string }) => {
                      {/* Categoria */}
                      <fieldset>
                         <label className="text-white text-[13px] font-medium">Categoria *</label>
-                        <Select defaultValue={pergunta ? pergunta.categoria.toString() : ""} required name="categoria">
+                        <Select items={_categorias} defaultValue={pergunta ? pergunta.categoria.toString() : ""} required name="categoria">
                            <SelectTrigger className="w-full mt-2 bg-azul-escuro2  h-10!">
                               <SelectValue className="text-texto-1 capitalize" placeholder="Selecione a categoria" />
                            </SelectTrigger>
