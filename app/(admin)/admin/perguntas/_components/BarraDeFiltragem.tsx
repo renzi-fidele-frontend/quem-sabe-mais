@@ -20,6 +20,7 @@ const BarraDeFiltragem = ({ categorias, filtros }: Props) => {
    const dificuldades: DificuldadePergunta[] = ["fácil", "média", "difícil"];
 
    const estados = [
+      { label: "Todos", value: "" },
       { label: "Ativo", value: "true" },
       { label: "Inativo", value: "false" },
    ];
@@ -55,6 +56,7 @@ const BarraDeFiltragem = ({ categorias, filtros }: Props) => {
 
                   <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda w-50">
                      <SelectGroup>
+                        <SelectItem value="">Todas as categorias</SelectItem>
                         {categorias.map((item) => (
                            <SelectItem className="capitalize" key={item._id.toString()} value={item._id.toString()}>
                               {item.nome}
@@ -74,6 +76,7 @@ const BarraDeFiltragem = ({ categorias, filtros }: Props) => {
                   </SelectTrigger>
 
                   <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda">
+                     <SelectItem value="">Todas</SelectItem>
                      <SelectGroup>
                         {dificuldades.map((item) => (
                            <SelectItem className="capitalize" key={item} value={item}>
