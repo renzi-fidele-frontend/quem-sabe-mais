@@ -59,7 +59,7 @@ export default async function PerguntasPage({ searchParams }: Props) {
                </div>
                <hr className="border-cor-borda" />
                {/* Filtragem */}
-               <BarraDeFiltragem categorias={categorias} />
+               <BarraDeFiltragem filtros={filtros} categorias={categorias} />
                {/* Listagem */}
                <Table className="**:text-texto-1 **:border-cor-borda">
                   <TableHeader className="**:border-none bg-azul-escuro2">
