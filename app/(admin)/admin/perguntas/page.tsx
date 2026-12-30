@@ -12,9 +12,20 @@ type Props = {
    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 export default async function PerguntasPage({ searchParams }: Props) {
-   const page = (await searchParams).page || 1;
+   const params = await searchParams;
 
-   const [perguntas, categorias] = await Promise.all([await obterPerguntas(Number(page), 11), obterCategorias()]);
+   const filtros = {
+      q: typeof params.q === "string" ? params.q : "",
+      categoria: typeof params.categoria === "string" ? params.categoria : "",
+      dificuldade: typeof params.dificuldade === "string" ? params.dificuldade : "",
+      estado: typeof params.estado === "string" ? params.estado : "",
+   };
+
+   console.log(filtros);
+
+   const page = Number((await searchParams).page) || 1;
+
+   const [perguntas, categorias] = await Promise.all([obterPerguntas(page, 11, filtros), obterCategorias()]);
 
    return (
       <div>
@@ -69,7 +80,7 @@ export default async function PerguntasPage({ searchParams }: Props) {
                   </TableBody>
                </Table>
                <div className="mt-3">
-                  <Paginacao paginaAtual={perguntas.paginaAtual} totalPaginas={perguntas.totalPaginas} />
+                  <Paginacao filtros={filtros} paginaAtual={perguntas.paginaAtual} totalPaginas={perguntas.totalPaginas} />
                </div>
             </div>
          </div>

@@ -1,8 +1,8 @@
 "use server";
+
+import { Types } from "mongoose";
 import { IPergunta, Pergunta } from "@/models/Pergunta";
-import { Categoria } from "@/models/Categoria";
 import verificarPermissaoAdmin from "./verificarPermissaoAdmin";
-console.log(Categoria);
 
 export interface IPerguntaComCategoria extends Omit<IPergunta, "categoria"> {
    categoria: {
@@ -11,23 +11,56 @@ export interface IPerguntaComCategoria extends Omit<IPergunta, "categoria"> {
    };
 }
 
-export async function obterPerguntas(paginaAtual = 1, limitePorPagina = 10) {
+type FiltrosPerguntas = {
+   q?: string;
+   categoria?: string;
+   dificuldade?: string;
+   estado?: string;
+};
+
+export async function obterPerguntas(paginaAtual = 1, limitePorPagina = 10, filtros: FiltrosPerguntas = {}) {
    await verificarPermissaoAdmin();
 
-   // Obter o total de perguntas
-   const totalPerguntas = await Pergunta.countDocuments();
+   // Construir filtros MongoDB
+   const filtro: Record<string, unknown> = {};
 
-   // Calcular o total de páginas
+   // Pesquisa pelo enunciado
+   if (filtros.q?.trim()) {
+      const pesquisaEscapada = filtros.q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      filtro.enunciado = {
+         $regex: pesquisaEscapada,
+         $options: "i",
+      };
+   }
+
+   // Categoria
+   if (filtros.categoria && Types.ObjectId.isValid(filtros.categoria)) {
+      filtro.categoria = new Types.ObjectId(filtros.categoria);
+   }
+
+   // Dificuldade
+   if (["fácil", "média", "difícil"].includes(filtros.dificuldade ?? "")) {
+      filtro.dificuldade = filtros.dificuldade;
+   }
+
+   // Estado
+   if (filtros.estado === "true" || filtros.estado === "false") {
+      filtro.ativa = filtros.estado === "true";
+   }
+
+   // Contar apenas os resultados filtrados
+   const totalPerguntas = await Pergunta.countDocuments(filtro);
+
+   // Calcular paginação
    const totalPaginas = Math.max(1, Math.ceil(totalPerguntas / limitePorPagina));
 
-   // Garantir que a página solicitada é válida
    paginaAtual = Math.min(Math.max(1, Math.floor(paginaAtual)), totalPaginas);
 
-   // Calcular quantos documentos ignorar
    const skip = (paginaAtual - 1) * limitePorPagina;
 
-   // Obter perguntas da página atual
-   const perguntas = await Pergunta.find()
+   // Consultar perguntas
+   const perguntas = await Pergunta.find(filtro)
       .populate("categoria")
       .sort({ createdAt: -1 })
       .skip(skip)
