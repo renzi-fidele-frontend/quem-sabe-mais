@@ -17,18 +17,18 @@ const BarraDeFiltragem = ({ categorias }: Props) => {
    const _categorias = categorias.map((item, key) => ({ label: item.nome, value: item._id.toString() }));
 
    return (
-      <form className="px-6 pt-3 pb-5">
+      <form className="px-6 pt-3 pb-5 flex items-end">
          <div className="flex gap-3 *:flex *:flex-col *:gap-1.5 [&_input]:bg-azul-escuro2 [&_input]:border-cor-borda **:placeholder:text-texto-1 **:placeholder:text-xs [&_label]:text-xs">
             {/* Pesquisa */}
             <fieldset>
                <label>Pesquisa</label>
-               <Input className="min-w-100 h-10" placeholder="Pesquisar pelo enunciado da pergunta..." />
+               <Input className="min-w-100 h-10 cursor-pointer" placeholder="Pesquisar pelo enunciado da pergunta..." />
             </fieldset>
             {/* Categoria */}
             <fieldset>
                <label>Categoria</label>
                <Select name="categoria" items={_categorias}>
-                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda">
+                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda cursor-pointer">
                      <SelectValue className="text-texto-1 capitalize w-40" placeholder="Todas as categorias" />
                   </SelectTrigger>
                   <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda w-50">
@@ -46,7 +46,7 @@ const BarraDeFiltragem = ({ categorias }: Props) => {
             <fieldset>
                <label>Dificuldade</label>
                <Select name="dificuldade">
-                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda">
+                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda cursor-pointer">
                      <SelectValue className="text-texto-1 capitalize w-30" placeholder="Todas" />
                   </SelectTrigger>
                   <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda">
@@ -64,8 +64,8 @@ const BarraDeFiltragem = ({ categorias }: Props) => {
             <fieldset>
                <label>Estado</label>
                <Select name="estado" items={estados}>
-                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda">
-                     <SelectValue className="text-texto-1 capitalize w-30" placeholder="Todas" />
+                  <SelectTrigger className="w-full bg-azul-escuro2 text-xs! h-10! border-cor-borda cursor-pointer">
+                     <SelectValue className="text-texto-1 capitalize w-30" placeholder="Todos" />
                   </SelectTrigger>
                   <SelectContent className="bg-azul-escuro2 text-white border border-cor-borda">
                      <SelectGroup>
@@ -78,6 +78,11 @@ const BarraDeFiltragem = ({ categorias }: Props) => {
                   </SelectContent>
                </Select>
             </fieldset>
+         </div>
+         {/* Ações */}
+         <div className="flex items-center gap-3 ms-5 *:px-4 *:py-2.5 *:rounded-lg *:font-semibold text-sm *:border *:border-cor-borda *:cursor-pointer ">
+            <button className="bg-tema text-black">Aplicar filtros</button>
+            <button className="bg-azul-escuro2">Limpar os  filtros</button>
          </div>
       </form>
    );
